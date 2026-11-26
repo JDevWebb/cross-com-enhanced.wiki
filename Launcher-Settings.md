@@ -80,7 +80,7 @@ The game keeps a **profile** for each account you play with: its options, key bi
 | Option | What it does |
 |---|---|
 | **The profiles** | Each profile on this PC: its name in the game, the account it's played with (in brackets when they differ), when it was last played and whether it has campaign saves. The one the game plays now says **Plays now** |
-| **Use for my account** | Makes that profile the one your account plays (its options and campaign), named after your account. The profile it replaces is kept first, in `%APPDATA%\Cross-Com\Profile backups` |
+| **Use for my account** | Makes that profile the one your account plays (its options and campaign), named after your account. The launcher asks first; the profile it replaces is kept first, in `%APPDATA%\Cross-Com\Profile backups` |
 | **Back up…** | Copies every profile, and Cross-Com's own saves, into a new folder named `Cross-Com saves <date> <time> UTC` where you choose: another drive, a USB stick, a synced folder |
 | **Restore…** | Puts back a backup: choose its `Cross-Com saves …` folder. What's there now is kept first, in `Profile backups` |
 | **Open folder** | Opens the game's profiles folder |
