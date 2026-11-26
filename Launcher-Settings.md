@@ -4,7 +4,7 @@ Every option in the launcher's **Settings**, section by section, with what it do
 
 **Settings** is at the foot of the side menu. It opens even before the setup is done. Down its side are seven sections: **Game**, **Server**, **Identity**, **Network**, **Saves**, **Logs** and **About**. In Game, Network and Logs, changes are **saved as you change them**: there's no Save button.
 
-<img src="https://raw.githubusercontent.com/JDevWebb/cross-com-enhanced/main/docs/screenshots/launcher-settings.png" width="720" alt="The launcher's settings: a menu of sections (Game, Server, Identity, Network, Logs, About) and the Network section open, with the connection test's result and port forwarding">
+<img src="https://raw.githubusercontent.com/JDevWebb/cross-com-enhanced/main/docs/screenshots/launcher-settings.png" width="720" alt="The launcher's settings: a menu of sections (Game, Server, Identity, Network, Saves, Logs, About) and the Network section open, with the connection test's result and port forwarding">
 
 Most of these options are written to `crosscom.toml` in the game's folder, which the client reads as the game starts. Change them before you press Play: a game that's already running won't see the change. ([Files and Folders](Files-and-Folders) lists the files.)
 
