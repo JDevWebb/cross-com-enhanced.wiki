@@ -1,0 +1,1 @@
+Cross-Com Enhanced · a fan project, not affiliated with or endorsed by Ubisoft · [Releases](https://github.com/JDevWebb/cross-com-enhanced/releases/latest) · [Issues](https://github.com/JDevWebb/cross-com-enhanced/issues) · Something wrong on this page? [Open an issue](https://github.com/JDevWebb/cross-com-enhanced/issues/new/choose).
