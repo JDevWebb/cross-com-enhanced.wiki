@@ -45,6 +45,9 @@ There's no password to forget. Your account belongs to your identity: as long as
 ### How do I play from another PC?
 On this PC, **Settings › Identity › Copy**. On the other, paste it into **Use an identity from another PC** and press **Use**. Copying the `identity.key` file doesn't work. Keep the copied text private: whoever has it can sign in as you.
 
+### Why doesn't the game ask for a profile name any more? Where did my campaign go?
+Cross-Com gives each new account a game profile, named after the account, so the game doesn't ask. It's a copy of the profile you last played on this PC, so your options and campaign come along. To play another profile with your account, **Settings › Saves › Use for my account**.
+
 ### Why were my account and stats reset?
 The community test network runs test builds, and accounts and stats may be reset between builds. Don't get attached to your leaderboard rank yet.
 

@@ -2,7 +2,7 @@
 
 Every option in the launcher's **Settings**, section by section, with what it does and its default.
 
-**Settings** is at the foot of the side menu. It opens even before the setup is done. Down its side are six sections: **Game**, **Server**, **Identity**, **Network**, **Logs** and **About**. In Game, Network and Logs, changes are **saved as you change them**: there's no Save button.
+**Settings** is at the foot of the side menu. It opens even before the setup is done. Down its side are seven sections: **Game**, **Server**, **Identity**, **Network**, **Saves**, **Logs** and **About**. In Game, Network and Logs, changes are **saved as you change them**: there's no Save button.
 
 <img src="https://raw.githubusercontent.com/JDevWebb/cross-com-enhanced/main/docs/screenshots/launcher-settings.png" width="720" alt="The launcher's settings: a menu of sections (Game, Server, Identity, Network, Logs, About) and the Network section open, with the connection test's result and port forwarding">
 
@@ -70,6 +70,22 @@ More in [Your Account and Identity](Your-Account-and-Identity).
 | **Ask my router to forward the game's port** | On | UPnP, PCP or NAT-PMP, only while the game runs, so other players reach you directly. Turning it off also stops the router report the client sends the server |
 
 The first test may bring up Windows' permission prompt, for a firewall rule that lets the test's packet in. [Your Connection](Your-Connection) explains the results and what to do about each.
+
+## Saves
+
+*Game profiles, backups.*
+
+The game keeps a **profile** for each account you play with: its options, key bindings and campaign saves, in your Documents folder. The first time the game finds no profile for an account it asks for a name ("Enter Name"); Cross-Com gives a new account a profile before the game looks, so it doesn't ask. That profile is a copy of the one you last played on this PC (so your options and campaign come along, even from Ubisoft's days), or a new one, named after the account. Your rank, stats and unlocks aren't in a profile: each server keeps those.
+
+| Option | What it does |
+|---|---|
+| **The profiles** | Each profile on this PC: its name in the game, the account it's played with (in brackets when they differ), when it was last played and whether it has campaign saves. The one the game plays now says **Plays now** |
+| **Use for my account** | Makes that profile the one your account plays (its options and campaign), named after your account. The profile it replaces is kept first, in `%APPDATA%\Cross-Com\Profile backups` |
+| **Back up…** | Copies every profile, and Cross-Com's own saves, into a new folder named `Cross-Com saves <date> <time> UTC` where you choose: another drive, a USB stick, a synced folder |
+| **Restore…** | Puts back a backup: choose its `Cross-Com saves …` folder. What's there now is kept first, in `Profile backups` |
+| **Open folder** | Opens the game's profiles folder |
+
+Close the game before you restore or switch profiles: the launcher won't while it's running. More in [Files and Folders](Files-and-Folders#the-games-profiles).
 
 ## Logs
 

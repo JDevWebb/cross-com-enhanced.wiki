@@ -20,18 +20,29 @@ Paste `%APPDATA%\Cross-Com` into File Explorer's address bar to open it.
 | `launcher.toml` | The launcher's own choices: the game's folder, DirectX 9 or 11, when logs were last sent, and who can join the server you host |
 | `identity.key` | Your [identity](Your-Account-and-Identity), encrypted for your Windows user. Keep it private |
 | `identity.ABCD-EFGH.key` | An identity that **Use an identity from another PC** replaced, kept so you can go back (named by its short form) |
-| `Saves\` | Your game saves (see [below](#saves)) |
+| `Saves\` | Cross-Com's saves for the game (see [below](#saves)) |
+| `Profile backups\` | Game profiles that **Settings › Saves** replaced or restored over, kept so you can go back |
 | `Server\` | The server you host from the launcher, once you've started it (see [below](#the-hosted-server-server)) |
 
 ### Saves
 
-The game keeps one small save: its profile (the name it asks for the first time it starts, and its settings). On the official servers it went to Ubisoft's cloud; Cross-Com keeps it on this PC instead, one folder per account:
+The game keeps one small save through Ubisoft's service: a few settings of its online sessions. On the official servers it went to Ubisoft's cloud; Cross-Com keeps it on this PC instead, one folder per account:
 
 ```text
 %APPDATA%\Cross-Com\Saves\<account>\<product>-<savegame>.sav
 ```
 
-So players sharing a PC keep their own profiles. Your progression, stats and unlocks aren't in it: the server keeps those.
+Your progression, stats and unlocks aren't in it: the server keeps those. Your options and campaign are in the game's profile ([below](#the-games-profiles)).
+
+### The game's profiles
+
+The game's own profiles are in your Documents folder:
+
+```text
+Documents\Ubisoft\Tom Clancy's Ghost Recon Future Soldier\profiles\<account>\<number>\
+```
+
+One folder per account you've played with, named after it, and in it one per profile: `profile.dat` (the profile's name), `Settings.ini`, `controls.ini` and the other settings, and `SavedGame` (the campaign). The first time the game finds no profile for an account it asks for a name; Cross-Com gives each new account a profile before the game looks (a copy of the one last played on this PC, or a new one, named after the account), so it doesn't ask. **Settings › Saves** lists them, backs them up and puts them back ([Launcher Settings](Launcher-Settings#saves)).
 
 ### The hosted server: Server\
 
