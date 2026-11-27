@@ -42,7 +42,7 @@ The game's own profiles are in your Documents folder:
 Documents\Ubisoft\Tom Clancy's Ghost Recon Future Soldier\profiles\<account>\<number>\
 ```
 
-One folder per account you've played with, named after it, and in it one per profile: `profile.dat` (the profile's name), `Settings.ini`, `controls.ini` and the other settings, and `SavedGame` (the campaign). The first time the game finds no profile for an account it asks for a name; Cross-Com gives each new account a profile before the game looks (a copy of the one last played on this PC, or a new one, named after the account), so it doesn't ask. **Settings › Saves** lists them, backs them up and puts them back ([Launcher Settings](Launcher-Settings#saves)).
+One folder per account you've played with, named after it, and in it one per profile: `profile.dat` (the profile's name), `Settings.ini`, `controls.ini` and the other settings, and `SavedGame` (the campaign). The first time the game finds no profile for an account it asks for a name; Cross-Com gives each new account a profile before the game looks (a copy of the one last played on this PC, or a new one, named after the account), so it doesn't ask. **Settings › Saves** lists them, backs them up, puts them back, and brings in profiles copied from another PC ([Launcher Settings](Launcher-Settings#saves)).
 
 ### The hosted server: Server\
 
