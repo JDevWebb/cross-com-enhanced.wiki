@@ -5,7 +5,7 @@ From a fresh download to your first online match: the launcher finds the game, i
 ## What you need
 
 - **Tom Clancy's Ghost Recon: Future Soldier on PC**, your own copy, from **Ubisoft Connect** or **Steam**.
-- **Windows 10 or 11.**
+- **Windows 10 or 11**, or **Linux** with the game under Wine or Proton: see [Playing on Linux](Playing-on-Linux).
 - Nothing else to install: the launcher is a single native Windows program, with no WebView2 or other runtime.
 
 > [!NOTE]

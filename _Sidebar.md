@@ -2,6 +2,7 @@
 
 **Playing**
 - [Getting Started](Getting-Started)
+- [Playing on Linux](Playing-on-Linux)
 - [The Launcher](The-Launcher)
 - [Launcher Settings](Launcher-Settings)
 - [Your Account and Identity](Your-Account-and-Identity)
