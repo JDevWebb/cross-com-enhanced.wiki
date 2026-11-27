@@ -172,6 +172,7 @@ Small notes in the top-right corner of the game.
 | *&lt;server&gt; is &lt;name&gt;, not this game's server* | The address reaches another game's server on the same machine | Set the server up by its own domain in the launcher |
 | *Connection: Open. Anyone can join your matches* | Your game can be reached from outside | Nothing |
 | *Connection: Moderate. Some players can't join your matches (overlay > Server)* | Most players can reach you; players behind strict routers can't | Turn on UPnP in your router. See [Your Connection](Your-Connection) |
+| *Connection: your router forwards your game's port* | Playing on a server you host: your router forwards your game's port, so friends on the internet can join your matches. Your server can't check it from inside your network | Nothing; a friend joining is the test |
 | *Connection: Strict. Few players can join your matches (overlay > Server)* | Your router changes the port for each player and doesn't forward the game's | Turn on UPnP in your router (often under *Advanced* or *NAT*). See [Your Connection](Your-Connection) |
 
 ### The overlay's tabs

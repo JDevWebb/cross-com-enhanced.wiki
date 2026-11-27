@@ -16,6 +16,7 @@ The launcher's connection test, the overlay and the Play screen all use the same
 |---|---|---|
 | **Open** | Other players can reach your game directly. Any player can join the matches you host | Nothing |
 | **Moderate** | You can play with most players. Two players whose routers are both strict may not reach each other, so players behind strict routers aren't sent to your lobbies | Turn on **UPnP** in your router to open it to everyone |
+| **Forwarded** | Only for the host of a server [hosted from the launcher](Hosting-from-the-Launcher), playing on it: your router forwards your game's port, so players on the internet can join the matches you host. Your server, inside your network, can't check it from outside | Nothing; a friend joining is the test |
 | **Strict** | Your router gives each connection a different port and doesn't forward the game's, so few players can join the matches you host, and Quick Match only sends you to hosts anyone can reach | Turn on **UPnP** in your router (often under *Advanced* or *NAT*), then test again |
 | **Blocked** | The game's traffic to the server didn't get through. A firewall, or the network you're on, may be blocking UDP | Check Windows Firewall and any other firewall; try another network |
 
@@ -88,7 +89,7 @@ The Play screen's **Firewall** line says **Game allowed** or **Rules missing**. 
 
 The overlay's **Server** tab shows **YOUR CONNECTION** for the game itself:
 
-- **Others reach you**: Open, Moderate, Strict, or *Checking...* until the server has checked (once the game is in Multiplayer);
+- **Others reach you**: Open, Moderate, Strict, Forwarded (playing on a server you host), or *Checking...* until the server has checked (once the game is in Multiplayer);
 - **Port forward**: the forward your router made, such as `UPnP 203.0.113.7:2346`, or *none*;
 - **Router**: how it handles ports (`consistent`, `symmetric` or `unknown`);
 - and what to do if others can't reach you.

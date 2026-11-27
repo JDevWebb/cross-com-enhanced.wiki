@@ -128,7 +128,9 @@ Quick Match only offers lobbies a player's game can load: a lobby using a DLC pa
 | What happens | Why, and the fix |
 |---|---|
 | **Play says the server didn't answer** | Your game plays on your own server, and it isn't running: start it on the Host screen first. To play elsewhere, choose the server in **Settings › Server**. |
-| **Your connection shows Moderate while you host** | The server checks your game through your own router, which many routers don't loop back. Your friends can still reach your matches. |
+| **Your connection shows Forwarded while you host** | As it should: your router forwards your game's port, but your server, inside your network, can't check it from outside. A friend joining is the test. |
+| **Your connection shows Moderate while you host** | Your router didn't forward your game's port (the game's log says why: search `crosscom.log` for `port forward`). Friends behind strict routers can't join the matches you host. [Turn on UPnP](Port-Forwarding-and-Routers#turning-upnp-on), or forward UDP 2346 to this PC by hand. |
+| **Friends find your lobby but can't join it** | Your game's port isn't reachable from the internet: see the line above, and **Windows Firewall** on the Play screen (*Game allowed*). |
 | **Play on my server is greyed out** | The server isn't running yet, or the game isn't set up (Play opens the setup). |
 
 ## Dedicated servers

@@ -70,6 +70,8 @@ Under **Your game**, press **Play on my server**. The launcher sets your game up
 
 To play on another server again (the community network, say), choose it in **Settings › Server**. Your account on your own server stays there for next time.
 
+Friends on the internet can join the matches your own game hosts, as on any server: in Multiplayer, your game asks your router to forward its port (UPnP, PCP or NAT-PMP, with **Ask my router to forward the game's port** on in **Settings › Network**), and your server gives friends your public address and that port.
+
 > [!NOTE]
 > While your game plays on your own server, start the server before you press **Play**: with the server stopped, Play says the server didn't answer.
 
@@ -101,7 +103,7 @@ Everything the server keeps is in `%APPDATA%\Cross-Com\Server`:
 
 - **Sign-up is open on a server hosted from the launcher**: whoever can reach it can make an account. A join code isn't a password. Stop the server when you're not playing, or for a server that stays up, run a [dedicated server](Windows-Dedicated-Server) with a [sign-up code](Server-Settings#accounts-and-sign-up).
 - **Your PC must stay on and awake** while friends play. Windows' sleep stops the server's answers.
-- **While you host, your own game's connection may show Moderate**: the server checks your game through your own router, which many routers don't loop back. Your friends can still reach you.
+- **While you host, your own game's connection says Forwarded**, not Open, once your router forwards its port: your server is inside your network, so it can't check your game from outside as it does for your friends. A friend joining is the test. Without a forward (your router refused), it says **Moderate**: friends behind strict routers can't join the matches you host.
 - **A server on a laptop that moves between networks** gets new addresses, and new codes.
 - **More players need no more power**: the matches run on the players' PCs, not on the server.
 

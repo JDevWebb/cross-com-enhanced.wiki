@@ -35,7 +35,7 @@ Under it, **YOUR CONNECTION**: whether other players can reach your game.
 
 | Row | Shows |
 |---|---|
-| **Others reach you** | **Open**, **Moderate**, **Strict**, or *Checking...* until the server has checked (once the game is in Multiplayer) |
+| **Others reach you** | **Open**, **Moderate**, **Strict**, **Forwarded** (playing on a server you host: your router forwards the game's port), or *Checking...* until the server has checked (once the game is in Multiplayer) |
 | **Port forward** | The forward your router made, such as `UPnP 203.0.113.7:2346`, or *none* |
 | **Router** | How your router handles ports: `consistent`, `symmetric` or `unknown` |
 
@@ -98,6 +98,7 @@ Short notes pop up in the top right corner, even while the overlay is closed:
 | *1 new news* / *N new news* | The server has news |
 | *Connection: Open. Anyone can join your matches* | Your connection was checked, or changed |
 | *Connection: Moderate. Some players can't join your matches (overlay > Server)* | |
+| *Connection: your router forwards your game's port* | Playing on a server you host: the forward is made; your server can't check it from inside your network |
 | *Connection: Strict. Few players can join your matches (overlay > Server)* | |
 
 ## The overlay's settings in crosscom.toml

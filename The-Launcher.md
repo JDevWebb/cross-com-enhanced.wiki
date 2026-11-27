@@ -69,6 +69,7 @@ Each line says what's checked, how it stands, and a line explaining it. When the
 | | **Open** · *when* | Any player can join the matches you host |
 | | **Moderate** · *when* | Most players can, but not those behind strict routers |
 | | **Strict** · *when* | Few players can join your matches; turn on UPnP in your router |
+| | **Forwarded** · *when* | Playing on a server you host: your router forwards your game's port, which your own server can't check from inside your network |
 
 The **Last game** line is what the client found during your last game (it writes it to `crosscom-connection.json` in the game's folder), with how long ago: *just now*, *10 min ago*, *3 h ago*, *2 days ago*. [Your Connection](Your-Connection) explains each value.
 
