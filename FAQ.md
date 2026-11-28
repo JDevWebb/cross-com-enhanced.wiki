@@ -48,6 +48,9 @@ On this PC, **Settings › Identity › Copy**. On the other, paste it into **Us
 ### Why doesn't the game ask for a profile name any more? Where did my campaign go?
 Cross-Com gives each new account a game profile, named after the account, so the game doesn't ask. It's a copy of the profile you last played on this PC, so your options and campaign come along. To play another profile with your account, **Settings › Saves › Use for my account**.
 
+### Can I keep my progress from another server?
+Yes, once: start the game for that server, and in the launcher use **Settings › Saves › Bring my progress over**. See [Launcher Settings](Launcher-Settings#progress-from-another-server).
+
 ### Why were my account and stats reset?
 The community test network runs test builds, and accounts and stats may be reset between builds. Don't get attached to your leaderboard rank yet.
 

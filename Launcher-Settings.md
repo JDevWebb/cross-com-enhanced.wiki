@@ -87,6 +87,20 @@ The game keeps a **profile** for each account you play with: its options, key bi
 
 Close the game before you restore or switch profiles: the launcher won't while it's running. More in [Files and Folders](Files-and-Folders#the-games-profiles).
 
+### Progress from another server
+
+Played online somewhere else before Cross-Com? **Bring my progress over…** brings your Career characters, their loadouts and the numbers the game keeps (XP, levels, match numbers) into your account on the server you're set up for. It's done **once** per account.
+
+1. Click **Bring my progress over…**. If the game was set up for another online service before Cross-Com, the launcher puts that service's files back for now.
+2. Start the game the way you played on the other server (or click **Start the game**), sign in there if it asks, and wait in its **main menu**. Leave the launcher open: it reads your progress from the game while it runs.
+3. The launcher says what it found, for example *a Career character at level 34, 1,104 numbers in all*. Click **Bring it over** to send it, or **Cancel**.
+4. Close the game, then **Play**: Play puts Cross-Com's client back, and the game plays on Cross-Com with your progress.
+
+Good to know:
+- What you bring over replaces those same numbers in your account here. Your friends' challenge numbers stay behind.
+- Your account stays off the server's leaderboard until you've played a ranked match there.
+- The server checks what it's sent (no character above level 50, for one), and its host can see and undo an import.
+
 ## Logs
 
 *Game logs to the server.*
