@@ -33,7 +33,7 @@ This wiki is the help desk: how to get playing, what every screen and setting do
 - **[The Launcher](The-Launcher)**: the Play, News, Host and Settings screens, and the status panel.
 - **[Launcher Settings](Launcher-Settings)**: every section and option.
 - **[Your Account and Identity](Your-Account-and-Identity)**: no passwords, accounts on each server, moving to another PC.
-- **[Your Connection](Your-Connection)**: Open, Moderate, Strict and Blocked, the connection test, and port forwarding for your game.
+- **[Your Connection](Your-Connection)**: Open, Moderate, Strict and Blocked, the connection test, port forwarding for your game, and the relay for players who can't reach each other.
 - **[The In-Game Overlay](The-In-Game-Overlay)**: <kbd>F5</kbd> in the game: the server, news, leaderboards and your lobby.
 - **[DLC Packs](DLC-Packs)**: what each pack adds, and what you can play without it.
 

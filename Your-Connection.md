@@ -6,7 +6,7 @@ Whether other players can reach your game, how to test it, and what to do when t
 
 Matches are hosted by the players, as they always were: when you host a lobby, the other players' games connect to yours. The server introduces you to each other and has both games open the way through your routers, which works for most home connections.
 
-On top of that, while the game runs, Cross-Com's client asks your router to **forward the game's port** (UDP 2346) to your PC, so other players can reach you whatever their own router does.
+On top of that, while the game runs, Cross-Com's client asks your router to **forward the game's port** (UDP 2346) to your PC, so other players can reach you whatever their own router does. And players whose games can't reach each other at all play through the server's [relay](#the-relay).
 
 ## The four results
 
@@ -17,7 +17,7 @@ The launcher's connection test, the overlay and the Play screen all use the same
 | **Open** | Other players can reach your game directly. Any player can join the matches you host | Nothing |
 | **Moderate** | You can play with most players. Two players whose routers are both strict may not reach each other, so players behind strict routers aren't sent to your lobbies | Turn on **UPnP** in your router to open it to everyone |
 | **Forwarded** | Only for the host of a server [hosted from the launcher](Hosting-from-the-Launcher), playing on it: your router forwards your game's port, so players on the internet can join the matches you host. Your server, inside your network, can't check it from outside | Nothing; a friend joining is the test |
-| **Strict** | Your router gives each connection a different port and doesn't forward the game's, so few players can join the matches you host, and Quick Match only sends you to hosts anyone can reach | Turn on **UPnP** in your router (often under *Advanced* or *NAT*), then test again |
+| **Strict** | Your router gives each connection a different port and doesn't forward the game's, so few players can reach you directly. On a server with the [relay](#the-relay) (the community network, and servers from 0.1.4), you play through it instead; on an older one, Quick Match only sends you to hosts anyone can reach | Turn on **UPnP** in your router (often under *Advanced* or *NAT*), then test again |
 | **Blocked** | The game's traffic to the server didn't get through. A firewall, or the network you're on, may be blocking UDP | Check Windows Firewall and any other firewall; try another network |
 
 ## The connection test
@@ -69,6 +69,19 @@ Every router is different. Open your router's settings page (often `192.168.0.1`
 
 More in [Port Forwarding and Routers](Port-Forwarding-and-Routers).
 
+## The relay
+
+Some connections can't be reached directly at all. **Cloudflare's WARP**, many **mobile networks** and some internet providers give every destination a port of its own, and two players on them can't join each other: the game says *"Failed to join friend. Unable to establish connection to host"*, or a party breaks up as its host starts a match. No router setting on the players' side fixes that.
+
+For them, the server **relays** the match: their games send to the server, and it passes their traffic on to each other. There's nothing to set up, and it works with any Cross-Com client.
+
+- **Who goes through it:** players whose client reports a strict connection, and two players whose join just failed, or who already needed the relay, for the next two hours. Everyone else still plays directly.
+- **It starts from your next lobby.** The game learns where it can be reached as it opens Multiplayer. So **if a join fails, go back to the main menu, open Multiplayer again, and try once more**: the second time goes through the relay.
+- **Expect more lag** than a direct match between players near each other: a relayed match goes by way of the server, wherever it is.
+- A server's host can put every player's matches through it, for a group whose direct connections mostly fail ([Server Settings](Server-Settings#the-relay)).
+
+The relay can only help when you can reach the server itself. If your game signs in and then loses the server ("Connection to server lost"), something between you and the server is blocking its traffic: try another network, or a server closer to you.
+
 ## Carrier-grade NAT
 
 If the test says your **internet provider or another router is in front of yours**, you're behind a *carrier-grade NAT* (CGNAT). It's common on mobile connections and on some fibre and satellite ones. Your router doesn't have a public internet address of its own, so no forward on it can help.
@@ -77,7 +90,7 @@ What you can do:
 
 - Ask your provider for a **public IP address** (some call it a static or dedicated address). Many will give you one, sometimes for a fee.
 - If you have two routers (say, your provider's box and your own router behind it), only the router your PC is connected to is asked for the forward; putting the provider's box in *bridge* or *modem* mode leaves just one.
-- Otherwise you can still play: you'll just reach fewer hosts, and fewer players will reach the matches you host.
+- Otherwise you can still play: other players reach you directly when their routers allow it, and through [the relay](#the-relay) when they don't.
 
 ## The firewall
 

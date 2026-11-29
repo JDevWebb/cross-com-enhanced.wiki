@@ -4,7 +4,7 @@ You don't need a server to play: the [community test network](Getting-Started) i
 
 ## What a server does (and doesn't)
 
-Matches are **hosted by the players' games**, as they always were. The server signs players in, keeps their profiles and stats, runs matchmaking, friends, squads and challenges, and introduces players to each other so their games can connect. So a server needs very little: any PC or small VPS will do, and the matches don't go through it.
+Matches are **hosted by the players' games**, as they always were. The server signs players in, keeps their profiles and stats, runs matchmaking, friends, squads and challenges, and introduces players to each other so their games can connect. So a server needs very little: any PC or small VPS will do, and the matches don't go through it, except for players whose games can't reach each other, whose matches it [relays](Your-Connection#the-relay) (a few KiB a second each).
 
 A server uses:
 
@@ -13,6 +13,7 @@ A server uses:
 | **80** (or another, see below) | TCP | The game's online config, and the server's API (sign-in, sign-up, logs, the overlay's reads) over HTTP or HTTPS |
 | **21030** | UDP | The game's sign-in |
 | **21031** | UDP | Everything else: profiles, matchmaking, friends, squads |
+| **21032-21047** | UDP | [The relay](Your-Connection#the-relay), for players whose games can't reach each other: one port for each player it carries at once (21032-21035 when hosted from the launcher) |
 
 The players' own games use UDP **2346** between each other; each player's client asks their own router to forward it.
 

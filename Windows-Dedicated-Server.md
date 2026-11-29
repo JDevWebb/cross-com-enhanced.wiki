@@ -5,7 +5,7 @@ Run the Cross-Com server on its own on a Windows PC: no launcher needed, running
 ## What you need
 
 - A Windows 10 or 11 PC (or Windows Server) that stays on while your group plays. It needs very little: the matches run on the players' PCs.
-- **TCP port 80** and **UDP ports 21030 and 21031** free on that PC.
+- **TCP port 80** and **UDP ports 21030 to 21047** free on that PC (21032 and up are [the relay's](Your-Connection#the-relay)).
 - For friends on the internet: ports forwarded on your router ([Port Forwarding and Routers](Port-Forwarding-and-Routers)), or a PC with a public address.
 
 > [!NOTE]
@@ -61,6 +61,7 @@ On your router, to this PC's address on your network ([how](Port-Forwarding-and-
 - TCP, any free port outside (80 if your router allows it; 8080 otherwise) → this PC's port **80**
 - UDP **21030** → **21030**
 - UDP **21031** → **21031**
+- UDP **21032-21047** → **21032-21047** (the relay)
 
 Not needed for a server only on your network or VPN, nor on a PC with a public address of its own.
 

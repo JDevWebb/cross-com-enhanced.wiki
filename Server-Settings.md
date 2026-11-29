@@ -24,6 +24,8 @@ accept_logs = true
 logs_dir = "logs"
 logs_max_mb = 2048
 logs_keep_days = 30
+# relay_ports = "21032-21047"   (the 16 ports after secure_port unless set)
+relay_all = false
 ```
 
 ## Addresses and ports
@@ -38,6 +40,17 @@ logs_keep_days = 30
 | `answer_as_reached` | | `false` | Gives each player on this machine, your network or a VPN the server's address **there**, whatever `public_address` says. For a server only for your network and VPN (`public_address` your address on the network, and VPN players then get the address on the VPN). Leave it off in Docker: inside a container, the server would give its container's address. |
 
 A server whose `public_address` is a public one always gives players on its own network or a VPN its address there (they'd otherwise go out through the router and back in, which many routers don't do), and shows other players those players at its public address.
+
+## The relay
+
+Players whose games can't reach each other (Cloudflare's WARP, many mobile networks) play through the server's relay: see [Your Connection](Your-Connection#the-relay) for what players see. It's on by default; its ports must be open to players, as the others are.
+
+| Setting | Environment | Default | What it does |
+|---|---|---|---|
+| `relay_ports` | `CROSSCOM_RELAY_PORTS` | the 16 after `secure_port` (`21032-21047`) | The UDP ports the relay uses, as a range: one for each player it carries at once (with all taken, the quietest player's goes to the next). `"off"` turns the relay off. It can't include `auth_port` or `secure_port`. |
+| `relay_all` | `CROSSCOM_RELAY_ALL` (`true`/`false`) | `false` | Puts **every** player's matches through the relay, not only those who need it: for a group whose direct connections mostly fail. Matches then all go by way of the server (more lag for players near each other, more traffic for the server), and each player in Multiplayer takes a port: give it as many as players at once. |
+
+The server's log says when the relay starts (`Relaying for ... on UDP ...`), when it first carries two players (`Relaying 0x... game to 0x...`), when it decides a pair needs it, and what a port dropped. A server [hosted from the launcher](Hosting-from-the-Launcher) uses ports 21032-21035.
 
 ## HTTPS
 

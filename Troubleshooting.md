@@ -154,7 +154,7 @@ The community test network may be reset between test builds. Make your account a
 
 1. **It only finds players on the same server.** On the community test network that's everyone testing; the Play screen shows how many are online. Quiet hours are quiet: arrange a time with friends.
 2. **DLC packs:** Quick Match leaves out lobbies that use a pack you don't have. Missing packs mean fewer matches: the Play screen says which you're missing ([DLC Packs](DLC-Packs)).
-3. **A Strict connection:** Quick Match only sends you to hosts anyone can reach, which can be few. Run **Settings › Network › Test my connection**; if it says Strict, turn on UPnP in your router ([Port Forwarding and Routers](Port-Forwarding-and-Routers)).
+3. **A Strict connection, on a server without the relay** (older than 0.1.4): Quick Match only sends you to hosts anyone can reach, which can be few. Run **Settings › Network › Test my connection**; if it says Strict, turn on UPnP in your router ([Port Forwarding and Routers](Port-Forwarding-and-Routers)).
 4. **Each mode is its own search:** someone hosting Conflict isn't found by a Saboteur search.
 5. **For a game with a friend,** invite them from the lobby instead.
 
@@ -170,17 +170,18 @@ Matches are hosted by players, so your friend's game connects to yours.
 2. **Same DLC?** A match that uses a pack needs every player to have it. Your friend may see *"The host is using content that you have not yet downloaded"*.
 3. **Same launcher version?** Both press **Check for updates** in **Settings › About**.
 4. **Windows Firewall:** on the Play screen, **Firewall** should say **Game allowed**. If it says *Rules missing*, press **Allow**.
-5. **Your connection:** run **Settings › Network › Test my connection** on the host's PC. *Open* is best. *Moderate*: players behind strict routers can't join you. *Strict*: few players can; turn on UPnP in your router.
-6. **Port forwarding on?** **Settings › Network › Ask my router to forward the game's port** should be on, and UPnP on in your router.
-7. **Carrier-grade NAT:** if the test says your internet provider or another router is in front of yours, port forwarding can't help. Let a friend with a better connection host, or ask your provider for a public address. See [Your Connection](Your-Connection).
-8. **Other firewall software** (a security suite, say) may block the game's UDP traffic: allow `Future Soldier DX11.exe` and `Future Soldier DX9.exe` in it.
-9. **Try the other way round:** let your friend host.
+5. **"Failed to join friend. Unable to establish connection to host", or the party breaks up as the match starts:** your games can't reach each other directly (Cloudflare's WARP, a mobile network). Both go back to the main menu, open Multiplayer again, and try once more: the server then [relays](Your-Connection#the-relay) your match.
+6. **Your connection:** run **Settings › Network › Test my connection** on the host's PC. *Open* is best. *Moderate*: players behind strict routers may not reach you directly. *Strict*: few players can; turn on UPnP in your router.
+7. **Port forwarding on?** **Settings › Network › Ask my router to forward the game's port** should be on, and UPnP on in your router.
+8. **Carrier-grade NAT:** if the test says your internet provider or another router is in front of yours, port forwarding can't help; the relay (point 5) still can. Or let a friend with a better connection host, or ask your provider for a public address. See [Your Connection](Your-Connection).
+9. **Other firewall software** (a security suite, say) may block the game's UDP traffic: allow `Future Soldier DX11.exe` and `Future Soldier DX9.exe` in it.
+10. **Try the other way round:** let your friend host.
 
 Still failing? Both of you send your logs (**Settings › Logs › Send now**) and [open a connection issue](Reporting-a-Problem) with the time.
 
 ### "Joining Session" never ends, or a join fails
 
-Go through [A friend can't join my match](#a-friend-cant-join-my-match) on the **host's** PC. If it happens with every host, run the connection test on your own PC too: a *Blocked* result means a firewall or the network you're on is stopping the game's traffic.
+Go through [A friend can't join my match](#a-friend-cant-join-my-match) on the **host's** PC. If it happens with every host, run the connection test on your own PC too: a *Blocked* result means a firewall or the network you're on is stopping the game's traffic. A join that fails once can work the second time: go back to the main menu, open Multiplayer again and retry, and the server [relays](Your-Connection#the-relay) your games if they couldn't reach each other.
 
 ### Players can't reach me, though my router has UPnP
 

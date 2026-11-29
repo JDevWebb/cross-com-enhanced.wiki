@@ -5,7 +5,7 @@ This page is the short version. **[docs/hosting.md](https://github.com/JDevWebb/
 ## What you need
 
 - A Linux machine players can reach: a VPS (1 CPU and 512 MB of memory are plenty), or a PC at home with its ports forwarded.
-- **TCP 80** (and **443** for HTTPS with a domain) and **UDP 21030 and 21031** open to players.
+- **TCP 80** (and **443** for HTTPS with a domain) and **UDP 21030 to 21047** open to players (21032 and up are [the relay's](Your-Connection#the-relay)).
 - Docker with the compose plugin (for the Docker way), or the release's `crosscom-server-linux-x86_64`.
 
 > [!NOTE]
@@ -100,7 +100,7 @@ On the machine (with `ufw`, for example):
 ```sh
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp          # with Caddy
-sudo ufw allow 21030:21031/udp
+sudo ufw allow 21030:21047/udp   # sign-in, services and the relay
 ```
 
 On a VPS, also check the provider's own firewall (security groups) allows the same.

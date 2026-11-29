@@ -12,12 +12,13 @@ To your PC (the one running the server), from the internet:
 | **Any free port** (80 if you can) | TCP | **80** | The server's web side: the game's online config, and HTTPS. The port outside goes in the [join code](Join-Codes), so it can be any. |
 | **21030** | UDP | **21030** | The game's sign-in. **Must be 21030 outside too.** |
 | **21031** | UDP | **21031** | The game's services. **Must be 21031 outside too.** |
+| **21032-21035** | UDP | **21032-21035** | [The relay](Your-Connection#the-relay), for friends whose games can't reach each other. Same numbers outside. Without them everyone else still plays. (A dedicated server uses 21032-21047 unless set otherwise.) |
 
 The game's own port between players (UDP 2346) isn't the server's: every player's client asks their own router for it while they play.
 
 ## Letting the launcher do it
 
-With **Anyone on the internet with a join code** on the [Host screen](Hosting-from-the-Launcher), the launcher asks your router to forward all three while the server runs, and to take them away when it stops. It tries, in turn:
+With **Anyone on the internet with a join code** on the [Host screen](Hosting-from-the-Launcher), the launcher asks your router to forward them all while the server runs, and to take them away when it stops. It tries, in turn:
 
 1. **UPnP** (Universal Plug and Play): most home routers have it, often under *Advanced*, *NAT* or *UPnP*.
 2. **PCP** (Port Control Protocol): some newer routers, and Apple's.
@@ -51,10 +52,11 @@ When the launcher's forwards don't work (the lines are red, or *From outside* sa
 
 1. **Give your PC a fixed address on your network.** In the router, find *DHCP reservation* (or *Address reservation*, *Static lease*) and reserve your PC's current address for it. Otherwise it may change, and the forwards would point at nothing.
    - Your PC's address: in Windows, *Settings › Network & internet › (your connection) › Properties › IPv4 address*; or the **Friends on your network** join code shows it.
-2. **Add three port forwards** (often called *Port forwarding*, *Virtual servers*, *NAT rules* or *Applications & gaming*), each to your PC's address:
+2. **Add the port forwards** (often called *Port forwarding*, *Virtual servers*, *NAT rules* or *Applications & gaming*), each to your PC's address:
    - TCP, outside port **8080** (or any free one; 80 if your router allows it) → inside port **80**
    - UDP, outside **21030** → inside **21030**
    - UDP, outside **21031** → inside **21031**
+   - UDP, outside **21032-21035** → inside **21032-21035** (the relay; a range, or four forwards)
 3. **Start the server** with *Anyone on the internet*. The launcher's own requests may then say the ports are taken (yours are there already); the *From outside* check is what matters.
 4. **Your join code**: when the launcher's own *Web port* request fails, the Host screen shows no internet code, and its *Internet* line says *No join code* with your public address. Write the code yourself: `YOUR-PUBLIC-ADDRESS:8080#` followed by the fingerprint (the part after `#`) of any code the Host screen shows. Then ask a friend to try it, as the community server's check needs the launcher's own forward.
 

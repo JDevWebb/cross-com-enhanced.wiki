@@ -87,8 +87,11 @@ A friend's server address with its certificate's fingerprint, like `203.0.113.7#
 ### Do I need to forward ports to play?
 Usually not. While the game runs, the client asks your router to forward the game's port (UDP 2346) by UPnP, PCP or NAT-PMP, and the server helps players' games reach each other. Turning on UPnP in your router helps most. See [Your Connection](Your-Connection) and [Port Forwarding and Routers](Port-Forwarding-and-Routers).
 
+### I'm on Cloudflare WARP or a mobile network, and can't join my friends
+Those connections can't be reached directly, so the server **relays** your match. If a join fails, go back to the main menu, open Multiplayer again, and try once more: the second time goes through the relay. See [Your Connection](Your-Connection#the-relay).
+
 ### Which ports does a server use?
-UDP 21030 (sign-in) and 21031 (everything else), and TCP 80 for its web side (the online config, and the API). A server with HTTPS of its own (one hosted from the launcher, or set up with a join code) serves its HTTPS on that same port, and its port outside can be any your router gives; a server with HTTPS by a domain (Caddy) uses TCP 443 as well. See [Port Forwarding and Routers](Port-Forwarding-and-Routers) and [Server Settings](Server-Settings).
+UDP 21030 (sign-in), 21031 (everything else) and 21032 to 21047 ([the relay](Your-Connection#the-relay); 21032 to 21035 when hosted from the launcher), and TCP 80 for its web side (the online config, and the API). A server with HTTPS of its own (one hosted from the launcher, or set up with a join code) serves its HTTPS on that same port, and its port outside can be any your router gives; a server with HTTPS by a domain (Caddy) uses TCP 443 as well. See [Port Forwarding and Routers](Port-Forwarding-and-Routers) and [Server Settings](Server-Settings).
 
 ### Why does a server on the internet need HTTPS?
 Signing in goes over HTTPS, so nobody on the way can read your game's sign-in token. The launcher only signs in to a server set up by name or by a public address over HTTPS. A server on your own network or VPN can do without. A server hosted from the launcher has HTTPS of its own, which its join code names.

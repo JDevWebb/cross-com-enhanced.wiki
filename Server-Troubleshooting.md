@@ -113,7 +113,7 @@ The launcher's check worked (that's the web port), but the game's own ports (UDP
 
 ### Quick Match finds nobody, or a friend can't join a match
 
-Matches are hosted by a player's game, not by the server: this is the players' own connections, not your server's. Each player should check [Your Connection](Your-Connection) (Open is best; Strict players can only join hosts anyone can reach). Turning on UPnP on the players' routers fixes most of it. The server's **connection records** show how joins went:
+Matches are hosted by a player's game, not by the server: this is the players' own connections, not your server's. Each player should check [Your Connection](Your-Connection) (Open is best). Turning on UPnP on the players' routers fixes most of it, and players whose games can't reach each other at all (WARP, mobile networks) play through [the relay](Your-Connection#the-relay): its ports must be forwarded too (the *Relay* line on the Host screen), and players whose join failed should open Multiplayer again and retry. For a group where most joins fail, set `relay_all = true` on a dedicated server ([Server Settings](Server-Settings#the-relay)). The server's **connection records** show how joins went:
 
 ```text
 crosscom-server connections 7
@@ -153,7 +153,7 @@ Quick Match only offers lobbies a player's game can load: a lobby using a DLC pa
 - **Windows dedicated**: the window it runs in, or `server.log` if you started it from Task Scheduler as [described](Windows-Dedicated-Server#running-it-at-startup).
 - **Docker**: `docker compose -f docker/compose.yaml logs -f`. **systemd**: `journalctl -u cross-com -f`.
 
-Useful lines: `"NAME" signed in from ADDRESS` (a player got in), `ADDRESS signed up as NAME`, `sign-in … refused: …` (why not), `… game didn't answer at ADDRESS from outside` (a player whose matches only some can join), `Online config for ADDRESS` (a game asked; a friend's game reached your server).
+Useful lines: `"NAME" signed in from ADDRESS` (a player got in), `ADDRESS signed up as NAME`, `sign-in … refused: …` (why not), `… game didn't answer at ADDRESS from outside` (a player whose matches only some can join), `Online config for ADDRESS` (a game asked; a friend's game reached your server), `Relaying 0x... game to 0x...` (two players playing through the relay), `Relay port N couldn't be opened` (another program has that port).
 
 For more detail, set `log_level = "debug"` in the settings (not on a launcher-hosted server: it writes its own) and start it again.
 
