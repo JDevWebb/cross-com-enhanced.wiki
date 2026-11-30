@@ -99,7 +99,9 @@ Played online somewhere else before Cross-Com? **Bring my progress over…** bri
 Good to know:
 - What you bring over replaces those same numbers in your account here. Your friends' challenge numbers stay behind.
 - Your account stays off the server's leaderboard until you've played a ranked match there.
-- The server checks what it's sent (no character above level 50, for one), and its host can see and undo an import.
+- Characters up to **level 80** come over: the game's highest, with all three [DLC packs](DLC-Packs) (50 without them, and 10 more for each pack). A server older than 0.1.5 takes only up to level 50: if yours was turned down for that, try again on an up-to-date server.
+- The server checks what it's sent (no character above level 80, for one), and its host can see and undo an import.
+- **A copy stays on your PC.** Before it sends anything, the launcher keeps what it found in `%APPDATA%\Cross-Com\Progress backups` (on Linux, the launcher's folder in `~/.local/share/Cross-Com`), in a folder per attempt named after your account, the server and the time: `progress.json` (your Career characters and every number it found) and a copy of your game profiles where it finds them. It's kept whether the import is taken or turned down, so your progress is still yours if the other server closes. (From 0.1.5.)
 
 ## Logs
 

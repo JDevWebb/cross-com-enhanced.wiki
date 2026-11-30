@@ -22,6 +22,7 @@ Paste `%APPDATA%\Cross-Com` into File Explorer's address bar to open it.
 | `identity.ABCD-EFGH.key` | An identity that **Use an identity from another PC** replaced, kept so you can go back (named by its short form) |
 | `Saves\` | Cross-Com's saves for the game (see [below](#saves)) |
 | `Profile backups\` | Game profiles that **Settings › Saves** replaced or restored over, kept so you can go back |
+| `Progress backups\` | What **Bring my progress over** found in the game, kept before it was sent: a folder per attempt, with `progress.json` and a copy of the game's profiles (see [Launcher Settings](Launcher-Settings#progress-from-another-server)) |
 | `Server\` | The server you host from the launcher, once you've started it (see [below](#the-hosted-server-server)) |
 
 ### Saves
