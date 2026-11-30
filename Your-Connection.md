@@ -75,7 +75,7 @@ Some connections can't be reached directly at all. **Cloudflare's WARP**, many *
 
 For them, the server **relays** the match: their games send to the server, and it passes their traffic on to each other. There's nothing to set up, and it works with any Cross-Com client.
 
-- **Who goes through it:** players on Cloudflare's WARP and players whose client reports a strict connection, from their first lobby, and two players whose join just failed, or who already needed the relay, for the next two hours. Everyone else still plays directly.
+- **Who goes through it:** players whose connection gives each destination a port of its own (the server sees it as they sign in, also for several players behind one internet address), players on Cloudflare's WARP, and players whose client reports a strict connection, from their first lobby; and two players whose join just failed, or who already needed the relay, for the next two hours. Everyone else still plays directly.
 - **It starts from your next lobby.** The game learns where it can be reached as it opens Multiplayer. So **if a join fails, go back to the main menu, open Multiplayer again, and try once more**: the second time goes through the relay.
 - **Expect more lag** than a direct match between players near each other: a relayed match goes by way of the server, wherever it is.
 - A server's host can put every player's matches through it, for a group whose direct connections mostly fail ([Server Settings](Server-Settings#the-relay)).
