@@ -66,10 +66,10 @@ More in [Your Account and Identity](Your-Account-and-Identity).
 
 | Option | Default | What it does |
 |---|---|---|
-| **How other players reach you** · **Test my connection** | | Tests your connection from the server you've set up, in a few seconds. The result and its details show under it; **Test again** runs it again |
+| **How other players reach you** · **Test my connection** | | Tests your connection from the server you've set up, in a few seconds, on the game's own port when it's free. The result and its details show under it, ending with what your last game found; **Test again** runs it again |
 | **Ask my router to forward the game's port** | On | UPnP, PCP or NAT-PMP, only while the game runs, so other players reach you directly. Turning it off also stops the router report the client sends the server |
 
-The first test may bring up Windows' permission prompt, for a firewall rule that lets the test's packet in. [Your Connection](Your-Connection) explains the results and what to do about each.
+The test brings up Windows' permission prompt only when it needs to: when your router agreed to forward the port and the server's packet still didn't come in, a firewall rule for the launcher may be missing. [Your Connection](Your-Connection) explains the results and what to do about each.
 
 ## Saves
 

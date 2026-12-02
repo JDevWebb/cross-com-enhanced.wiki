@@ -267,7 +267,7 @@ The test's details:
 |---|---|---|
 | *The game wasn't let through Windows Firewall: when Windows asks, the first time you play online, allow it.* | You answered **No** in the setup | Press **Allow** on the Play screen's Firewall line, or allow it when Windows asks. Windows' own prompt can minimise the fullscreen game, so **Allow** in the launcher is easier |
 | *Windows Firewall wasn't changed: Windows asks again the first time you play online.* | You answered **No** to **Allow** | As above |
-| *The game couldn't be let through Windows Firewall (&lt;reason&gt;): ...* / *Couldn't let the game through Windows Firewall: &lt;reason&gt;* | Adding the rules failed, for example *PowerShell ended with &lt;n&gt;* or *couldn't ask Windows (error &lt;n&gt;)* | Try **Allow** again. Some security software stops PowerShell; allow the game in that software instead |
+| *The game couldn't be let through Windows Firewall (&lt;reason&gt;): ...* / *Couldn't let the game through Windows Firewall: &lt;reason&gt;* | Adding the rules failed, for example *PowerShell ended with &lt;n&gt;: &lt;why&gt;* (the launcher tried PowerShell's firewall commands, then `netsh`, and both failed; *&lt;why&gt;* is Windows' words for each) or *couldn't ask Windows (error &lt;n&gt;)*. Older launchers say only *PowerShell ended with 1* | Try **Allow** again, with an up-to-date launcher. Some security software stops PowerShell and `netsh`; allow the game in that software instead, and send the message with a [report](Reporting-a-Problem) |
 | *the launcher couldn't be let through Windows Firewall (&lt;reason&gt;)* | The connection test's own rule couldn't be added | The test still runs, but can't check port forwarding |
 
 ---

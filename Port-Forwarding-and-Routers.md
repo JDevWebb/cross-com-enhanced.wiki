@@ -62,6 +62,13 @@ When the launcher's forwards don't work (the lines are red, or *From outside* sa
 
 ## When forwarding can't work
 
+### The router forwards, but nothing arrives
+
+The launcher's *From outside* check, or your friends, say the ports aren't reachable although the router accepted the forwards. Two things we've seen:
+
+- **Region blocking.** A router set to block inbound traffic from other countries (UniFi's *Region Blocking*, and similar) lists the forwards and drops the packets from the blocked countries. Friends in those countries can't reach you, and a check run from a server abroad fails. Allow the countries your friends play from.
+- **UPnP accepted but not acted on.** If everything the launcher asks for is refused with *UPnP error 501, Action Failed*, save the router's UPnP setting again or restart the router. A router with **Secure Mode** on accepted the launcher's requests in our tests.
+
 ### Carrier-grade NAT (CGNAT)
 
 Some internet providers share one public address between many customers. Your router then doesn't have a public address of its own, so nothing can be forwarded to you from the internet. Common with mobile and 4G/5G home internet, satellite, and some fibre and cable providers.

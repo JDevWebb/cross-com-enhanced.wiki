@@ -28,9 +28,12 @@ The test:
 
 1. sends the game's kind of traffic to the server, to see whether it gets there and where the server sees you;
 2. finds out how your router handles ports;
-3. asks your router to forward a port, and has the server send a packet to it, to check that the forward really lets packets in.
+3. asks your router to forward the game's port (UDP 2346, or another one while the game is running and holds it), and has the server send a packet to it, to check that the forward really lets packets in;
+4. shows what your last game found, if a game has been checked.
 
-The first time, the launcher says **Windows will ask for permission**: for step 3, Windows Firewall has to let the launcher receive the server's packet, so the launcher adds a rule for itself (incoming UDP only). Click **Yes** when Windows asks. With **No**, the test still runs, but it can't check your port forwarding. The setup usually adds this rule already; a launcher you've moved to another folder since asks again.
+**It doesn't ask for permission first.** The server's packet comes in to the launcher, and a launcher Windows Firewall blocks gets nothing, so a rule for it can be needed. The test runs without one: if the packet comes in, there's nothing to add. Only when the router agreed to forward and the packet still didn't come in does the launcher say *The test's packet didn't come in*, and offer to add a rule for itself (incoming UDP only), then test again. Click **Yes** when Windows asks; with **No**, the result stays as it is. The setup usually adds this rule already; a launcher you've moved to another folder since doesn't have it. A server on your own network, and a router that doesn't answer, never ask.
+
+**The test tells you about the launcher, not the game.** Windows Firewall's rules are for programs, not ports: a packet that reaches the launcher says the launcher is let in, and the game's `Future Soldier` exe has rules of its own. The game checks itself while you play, and the last line of the test shows that result (*Your last game: Open · 10 min ago…*). That line is the one to trust for the game.
 
 ### Reading the details
 
@@ -42,13 +45,25 @@ Under the result, a line for each part of the test:
 | **Your router:** keeps one port per connection | Good: other players can reach you through it |
 | **Your router:** changes the port for each player (a strict NAT) | The reason for **Strict** |
 | **Your router:** couldn't tell how it handles ports | The test couldn't find out |
-| **Port forwarding:** works (*how*) | The router forwarded the port, and the server's packet came in through it: **Open** |
-| **Port forwarding:** the router agreed, but nothing came in through it | Windows Firewall may not be letting the launcher in, or another router may be in front of yours |
+| **Port forwarding:** works (*how*, on the game's port 2346) | The router forwarded the game's port, and the server's packet came in through it: **Open** |
+| **Port forwarding:** works (*how*) | The same, on another port: the game was running and holds 2346, so the test used one of its own (the next line says so) |
+| **Port forwarding:** the router agreed, but nothing came in through it | Windows Firewall may not be letting the launcher in (the launcher then offers to add its rule), another router may be in front of yours, or [your router doesn't deliver what it forwards](#the-router-agreed-but-nothing-came-in) |
 | **Port forwarding:** the router agreed, but it wasn't checked | Usually because Windows Firewall wasn't allowed to let the test in |
 | **Port forwarding:** not available (*why*) | The router didn't forward it. *"the router didn't answer UPnP, PCP or NAT-PMP; it may be turned off in its settings"*, or *"your internet provider or another router is in front of yours"* |
 | **Your router's internet address (…) isn't the one the server sees (…)** | You may be behind a second router or a VPN |
+| **The game is running and holds its own port (2346), so this test used another** | Nothing is wrong: the test only borrows the game's port when it's free. The game checks its own port while it runs (the next line, or Play's **Last game**) |
+| **Your last game:** *Open · 10 min ago.* … | What the game itself found in its last game: the server reached it from the internet, or not. This one covers Windows Firewall for the game. Missing until a game has been checked |
 
 When you [report a problem](Reporting-a-Problem) joining or hosting matches, include these lines.
+
+### The router agreed, but nothing came in
+
+The router said yes to the forward, and the server's packet didn't arrive. Check, in this order:
+
+1. **Windows Firewall.** If the launcher offered to add its rule, say **Yes** and let it test again. For the game itself, see [The firewall](#the-firewall).
+2. **Region blocking.** Some routers (UniFi's *Region Blocking*, for example) drop inbound traffic from chosen countries. They list a forward and still drop the server's packet when the server is in a blocked country, and they stop players from blocked countries reaching you directly. Allow the server's country, or put up with the relay for those players.
+3. **Another router in front of yours**, or an internet provider that shares one address between customers ([carrier-grade NAT](#carrier-grade-nat)).
+4. **The router's UPnP not working properly.** If the test says *the router refused (UPnP error 501, Action Failed)* for everything, UPnP is on but the router isn't acting on it. Save the UPnP setting again (or restart the router), then test again. A router with **Secure Mode** on accepted the launcher's requests in our tests.
 
 ## Port forwarding
 
@@ -96,7 +111,11 @@ What you can do:
 
 The game hosts matches itself, so Windows Firewall has to let other players in. The setup adds inbound rules for the game's two exes (UDP only), with one Windows permission prompt. Without them, Windows asks the first time you play online, and that prompt can minimise the fullscreen game.
 
-The Play screen's **Firewall** line says **Game allowed** or **Rules missing**. **Allow** adds the rules. The rules are named *Ghost Recon Future Soldier (Cross-Com)* and *Cross-Com launcher (connection test)* in Windows Defender Firewall's inbound rules.
+The Play screen's **Firewall** line says **Game allowed**, **Not needed** or **Rules missing**. **Allow** adds the rules. The rules are named *Ghost Recon Future Soldier (Cross-Com)* and *Cross-Com launcher (connection test)* in Windows Defender Firewall's inbound rules.
+
+**Not needed** means the server reached your game from the internet in your last game, so Windows is letting it in already (you allowed it when Windows asked, or another rule does). It isn't shown for a server hosted on your own PC, which can't check from outside: there the line stays **Rules missing** until the rules are added.
+
+If **Allow** fails, the message says why (*Couldn't let the game through Windows Firewall: PowerShell ended with 1: …*). The launcher first adds the rules with PowerShell's firewall commands and, if those fail, with `netsh`; the message gives both reasons only when both fail. Send it with your [report](Reporting-a-Problem). Windows asks again the first time you play online, which can minimise the game: allow the game then.
 
 ## While you play
 

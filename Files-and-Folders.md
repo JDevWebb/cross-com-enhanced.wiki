@@ -117,5 +117,5 @@ Not files, but the launcher adds them, in Windows Defender Firewall's inbound ru
 | Rule | For |
 |---|---|
 | *Ghost Recon Future Soldier (Cross-Com)* | The game's two exes, UDP only, so players in your matches can reach your game |
-| *Cross-Com launcher (connection test)* | The launcher, UDP only, so the [connection test](Your-Connection#the-connection-test) can receive the server's packet |
+| *Cross-Com launcher (connection test)* | The launcher, UDP only, so the [connection test](Your-Connection#the-connection-test) can receive the server's packet. The setup adds it; the test asks for it again only when it needs it |
 | *Cross-Com server (hosted from the launcher)* | The hosted server: TCP for its web side, UDP for the game's sign-in and services |

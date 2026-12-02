@@ -62,6 +62,7 @@ Each line says what's checked, how it stands, and a line explaining it. When the
 | | **Update ready** | The launcher carries another version: *"Installed when you press Play."* |
 | | **Not installed** | The game's own files are in place (for example after **Restore the game's own files**). Play shows the setup |
 | **Firewall** | **Game allowed** | *"Windows lets other players reach your game."* |
+| | **Not needed** | *"The server reached your game from the internet in your last game, so Windows isn't stopping other players."* No button: it works without the rules |
 | | **Rules missing** | *"Windows may stop other players reaching your game."* Press **Allow** to add the rules: the launcher explains first, then Windows asks for permission |
 | **Port forwarding** | **On** | Asked of your router (UPnP, PCP or NAT-PMP) while the game runs |
 | | **Off** | Turned off in **Settings › Network** |

@@ -55,6 +55,7 @@ Your router didn't forward the port. The line says why:
 | *Your internet provider or another router is in front of yours (carrier-grade NAT)* | Your connection has no public address of its own | Nothing on your router can fix it: [use a VPN, or ask your provider for a public address](Port-Forwarding-and-Routers#carrier-grade-nat-cgnat). |
 | *Your router didn't forward it: the router refused (UPnP error 606, Action not authorized)* | UPnP is on, but not for this PC (FRITZ!Box: per-device permission) | Allow port sharing for this PC in the router, or forward by hand. |
 | *… (UPnP error 718, ConflictInMappingEntry)* | The port is forwarded to another device already | Remove the other forward, or forward by hand. |
+| *… (UPnP error 501, Action Failed)*, for every port | UPnP is on but the router isn't acting on it (seen on a UniFi router until its UPnP setting was saved again) | Save the router's UPnP setting again, or restart the router, then try again. |
 | Another reason | The router's own words | Forward by hand. |
 
 ### Sign-in or Game services: Another port
