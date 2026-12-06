@@ -15,7 +15,7 @@ Most of these options are written to `crosscom.toml` in the game's folder, which
 | Option | Default | What it does |
 |---|---|---|
 | **The game's folder** · **Change** | Found by the launcher | Moves Cross-Com to another copy of the game: pick the folder with `Future Soldier DX11.exe`, and the launcher sets it up there with your current server, account and options |
-| **Game language** | The one the game has now | The language of the game's menus and text, from the ones your copy has text for, however the game is started (Steam too). Windows asks permission each time you change it, because the game reads it from a setting only an administrator can write. The voices stay as they are. Windows only |
+| **Game language** | The one the game has now | The language of the game's menus and text, from the ones your copy has text for, however the game is started (Steam too). Windows asks permission each time you change it, because the game reads it from a setting only an administrator can write. The voices stay as they are. On Linux it's written into the game's Wine prefix with `wine reg` (no prompt; saving takes up to ten seconds) |
 | **Skip the intro videos** | On | Straight to the main menu |
 | **Renderer** | DirectX 11 | **DirectX 11** or **DirectX 9**. DirectX 9 only for older graphics cards |
 | **In-game overlay** | On | The panel over the game: the server, your connection and who's online ([The In-Game Overlay](The-In-Game-Overlay)) |
