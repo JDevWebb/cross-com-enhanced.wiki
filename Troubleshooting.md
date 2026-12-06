@@ -183,6 +183,10 @@ Still failing? Both of you send your logs (**Settings › Logs › Send now**) a
 
 Go through [A friend can't join my match](#a-friend-cant-join-my-match) on the **host's** PC. If it happens with every host, run the connection test on your own PC too: a *Blocked* result means a firewall or the network you're on is stopping the game's traffic. A join that fails once can work the second time: go back to the main menu, open Multiplayer again and retry, and the server [relays](Your-Connection#the-relay) your games if they couldn't reach each other.
 
+### Join Game can't be selected when I open Multiplayer
+
+The first time the Multiplayer screen opens after the game starts, the arrow keys and the mouse can skip **Join Game**. Press **Back** to the main menu and open **Multiplayer** again: it's selectable the second time. It's a quirk of the game that we haven't tracked down; nothing is wrong with your connection or server.
+
 ### Players can't reach me, though my router has UPnP
 
 1. Run **Settings › Network › Test my connection** and read its details.

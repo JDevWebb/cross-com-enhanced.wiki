@@ -90,6 +90,9 @@ Usually not. While the game runs, the client asks your router to forward the gam
 ### I'm on Cloudflare WARP or a mobile network, and can't join my friends
 Those connections can't be reached directly, so the server **relays** your match. If a join fails, go back to the main menu, open Multiplayer again, and try once more: the second time goes through the relay. See [Your Connection](Your-Connection#the-relay).
 
+### I can't get to Join Game the first time I open Multiplayer
+Go back to the main menu and open Multiplayer again: Join Game can be selected the second time. See [Troubleshooting](Troubleshooting#join-game-cant-be-selected-when-i-open-multiplayer).
+
 ### Which ports does a server use?
 UDP 21030 (sign-in), 21031 (everything else) and 21032 to 21047 ([the relay](Your-Connection#the-relay); 21032 to 21035 when hosted from the launcher), and TCP 80 for its web side (the online config, and the API). A server with HTTPS of its own (one hosted from the launcher, or set up with a join code) serves its HTTPS on that same port, and its port outside can be any your router gives; a server with HTTPS by a domain (Caddy) uses TCP 443 as well. See [Port Forwarding and Routers](Port-Forwarding-and-Routers) and [Server Settings](Server-Settings).
 
