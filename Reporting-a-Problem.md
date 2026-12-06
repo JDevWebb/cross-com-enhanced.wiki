@@ -13,7 +13,7 @@ Just have a question? Ask in [Discussions](https://github.com/JDevWebb/cross-com
 
 ## 1. Send your logs
 
-After each game you play online, the game's log from that run goes to the server you played on, so its host can see what went wrong. You don't have to do anything for that, unless you've turned it off.
+After each game you play online, the game's log from that run goes to the server you played on, so its host can see what went wrong. You don't have to do anything for that, unless you've turned it off. If PunkBuster, the game's anti-cheat, wrote its own logs during that run, the end of them goes with it, to show why it kicked someone: other players' internet addresses and PunkBuster IDs in them, and your CD key, are taken out first.
 
 To send it straight away: **Settings › Logs**, then **Send now** beside **Last sent**. The launcher says how it went:
 
