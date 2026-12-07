@@ -10,6 +10,7 @@
 
 - **The client works the way cheats do.** It replaces two of the game's libraries (`uplay_r1_loader.dll` and `ubiorbitapi_r2_loader.dll`) and hooks the game, so it signs in to a Cross-Com server instead of Ubisoft's and can draw the overlay. The launcher carries those DLLs and installs them.
 - **The files aren't code-signed for Windows yet,** and they're new, so Windows has no reputation for them.
+- **`uplay_r1_loader.dll` gets the most flags on VirusTotal** (15 of 73 engines for 0.1.12; the launcher, the server and the other DLL get 0 to 2). It's a small library that only loads the real one and passes calls on: it doesn't touch the network or the registry, start other programs or write into other processes. These are generic or machine-learning detections of that pattern, and the counts change as engines update.
 
 A name ending in `!ml` is a machine-learning guess, not a match with known malware.
 
