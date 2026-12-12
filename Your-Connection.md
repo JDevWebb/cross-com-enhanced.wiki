@@ -91,9 +91,11 @@ Some connections can't be reached directly at all. **Cloudflare's WARP**, many *
 For them, the server **relays** the match: their games send to the server, and it passes their traffic on to each other. There's nothing to set up, and it works with any Cross-Com client.
 
 - **Who goes through it:** players whose connection gives each destination a port of its own (the server sees it as they sign in, also for several players behind one internet address), players on Cloudflare's WARP, and players whose client reports a strict connection, from their first lobby; and two players whose join just failed, or who already needed the relay, for the next two hours. Everyone else still plays directly.
+- **It's chosen for each pair of players** (0.2.0). Only a pair that needs the relay is given it: in a match with one relayed player, the others still play each other directly. A direct player is never pulled into a relay because someone else needs one.
 - **It starts from your next lobby.** The game learns where it can be reached as it opens Multiplayer. So **if a join fails, go back to the main menu, open Multiplayer again, and try once more**: the second time goes through the relay.
-- **Expect more lag** than a direct match between players near each other: a relayed match goes by way of the server, wherever it is.
-- A server's host can put every player's matches through it, for a group whose direct connections mostly fail ([Server Settings](Server-Settings#the-relay)).
+- **A relay near you** (0.2.0). A network can have **relay nodes**, small servers that only forward match traffic. The community test network has them in Seoul, Singapore, North America and Santiago: the server picks the node nearest to a player by their country (Europe, the Middle East, Africa and Central Asia use the main server in Germany). Two players on different nodes can play together. There's nothing to set up.
+- **Expect more lag** than a direct match between players near each other: a relayed match goes by way of a node or the server.
+- A server's host can put every player's matches through it, for a group whose direct connections mostly fail ([Server Settings](Server-Settings#the-relay)), and can add relay nodes ([Relay nodes](Server-Settings#relay-nodes)).
 
 The relay can only help when you can reach the server itself. If your game signs in and then loses the server ("Connection to server lost"), something between you and the server is blocking its traffic: try another network, or a server closer to you.
 

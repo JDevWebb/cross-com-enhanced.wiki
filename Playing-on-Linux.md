@@ -1,6 +1,6 @@
 Future Soldier is a Windows game, but it runs well on Linux under **Wine** or Steam's **Proton**, and Cross-Com's launcher has a Linux build of its own. The game uses the same Cross-Com client as on Windows: the launcher puts it in the game's folder, and Wine loads it from there.
 
-> The Linux launcher is new and comes with the next release after 0.1.3. Tell us how it goes: [Reporting a Problem](Reporting-a-Problem).
+> The Linux launcher is in every release since 0.1.4. Tell us how it goes: [Reporting a Problem](Reporting-a-Problem).
 
 ## Get it running
 

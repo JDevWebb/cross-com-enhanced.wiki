@@ -52,6 +52,16 @@ Players whose games can't reach each other (Cloudflare's WARP, many mobile netwo
 
 The server's log says when the relay starts (`Relaying for ... on UDP ...`), when it first carries two players (`Relaying 0x... game to 0x...`), when it decides a pair needs it, and what a port dropped. A server [hosted from the launcher](Hosting-from-the-Launcher) uses ports 21032-21035.
 
+## Relay nodes
+
+From 0.2.0 a server can have **relay nodes**: the same program with `role = "relay"`, on a small Linux machine near players far from the server. A node only forwards match traffic, for the players the server introduces to it, and has no database, sign-in or web side. Each node is listed in the main server's `[relay_nodes]` table with its own key, and a player who needs the relay is given the node of their country (`countries` and `registries` per node; any country no node names uses the server's own relay). The relay is chosen for each pair of players, so only a pair that needs it is carried.
+
+`deploy/linux/install-relay.sh` installs a node next to whatever else runs on the machine: its own user, a 128 MB memory limit, one firewall rule (UDP 21032-21047). The main server also needs UDP 21050 (`relay_nodes.link`) open to the nodes' addresses. [docs/hosting.md](https://github.com/JDevWebb/cross-com-enhanced/blob/main/docs/hosting.md#relay-nodes) has every setting, the country lists and the install steps.
+
+## Updating itself
+
+A Linux server or relay node can update itself to each new signed release: a small root service checks the release against the release key, installs it only while no match is going through it, and puts the old program back if the new one doesn't answer. A server run from the launcher or as a Windows program looks for a newer release as it starts, and never stops a running server for an update. A network of servers can have a **coordinator** that rolls a release out to its members, nodes first and the main server last. See [docs/hosting.md](https://github.com/JDevWebb/cross-com-enhanced/blob/main/docs/hosting.md#updating-itself).
+
 ## HTTPS
 
 The launcher and the client talk to a server on the internet over HTTPS only (sign-in, sign-up, logs, the overlay). A server on your network or VPN without HTTPS is spoken to over plain HTTP. Two ways to give it HTTPS:

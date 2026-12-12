@@ -6,7 +6,7 @@
 
 **Community servers for *Tom Clancy's Ghost Recon: Future Soldier* multiplayer, and a launcher that sets the game up for you.** Every adversarial mode, Guerrilla and co-op, years after the official servers went dark.
 
-This wiki is the help desk: how to get playing, what every screen and setting does, how to host a server for your friends, and what to do when something goes wrong. It describes **version 0.1.3**.
+This wiki is the help desk: how to get playing, what every screen and setting does, how to host a server for your friends, and what to do when something goes wrong. It describes **version 0.2.0**.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/JDevWebb/cross-com-enhanced/main/docs/screenshots/launcher-play.png" width="720" alt="The launcher's Play screen: the game's name, the player's name and identity, the community test network online beside the Play button, the latest news, and a status panel">
