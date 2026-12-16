@@ -132,7 +132,8 @@ From PowerShell in the server's folder (with the server running or not):
 |---|---|
 | `.\crosscom-server.exe add-account NAME` | Makes an account with a password (for a test player or a bot; players make theirs in the launcher). It asks for the password. |
 | `.\crosscom-server.exe logs list` | The logs players' games sent, newest first |
-| `.\crosscom-server.exe logs show REPORT` | One of them (players see their report ID in the launcher's **Settings › Logs**) |
+| `.\crosscom-server.exe logs show REPORT` | One of them, with report metadata (including `exit_reason`) above the log (players see their report ID in the launcher's **Settings › Logs**) |
+| `.\crosscom-server.exe logs stats [--days N]` | Groups uploaded crash reports by exit code, stack frame, version and executable |
 | `.\crosscom-server.exe connections 30` | How joins into matches went in the last 30 days, and which routers had trouble |
 
 **News** for the game's menus: write `news.toml` in the folder ([Server Settings › News](Server-Settings#news)). No restart needed.

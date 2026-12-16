@@ -110,7 +110,7 @@ On a VPS, also check the provider's own firewall (security groups) allows the sa
 | | Docker | Without Docker |
 |---|---|---|
 | Make an account with a password | `docker compose -f docker/compose.yaml exec server /app/crosscom-server --config /srv/crosscom/crosscom-server.toml add-account NAME` | `crosscom-server --config crosscom-server.toml add-account NAME` |
-| Players' logs | `… logs list`, `… logs show REPORT` | the same |
+| Players' logs | `… logs list`, `… logs show REPORT`, `… logs stats [--days N]` | the same |
 | How joins went | `… connections 30` | the same |
 | News | `news.toml` in the `data` volume | `news.toml` beside the database |
 

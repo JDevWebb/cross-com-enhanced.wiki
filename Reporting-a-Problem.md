@@ -78,7 +78,7 @@ For a server you run with Docker or as a dedicated server, see [Server Troublesh
 
 **Read a log before you paste it into an issue,** and take out anything you'd rather not share: it can contain your PC's name and your internet address. Issues are public.
 
-When the launcher or the game **sends** a log to the server, your Windows user name (also as it appears in `C:\Users\<name>`) and the game's sign-in token are taken out first. Only that server's host can read it, and it's kept for a limited time. Turning it off: [Launcher Settings](Launcher-Settings).
+When the launcher or the game **sends** a log to the server, your Windows user name (also as it appears in `C:\Users\<name>`) and the game's sign-in token are taken out first. Uploaded reports also record how the game exited (`exit_reason`) and include the end of the launcher's own log (with the same redactions). Only that server's host can read it, and it's kept for a limited time. Turning it off: [Launcher Settings](Launcher-Settings).
 
 **Never post `crosscom.toml`** (in the game's folder) or anything from `%APPDATA%\Cross-Com`, such as `identity.key`: they hold your game's sign-in token and your identity. **Whoever has your identity can sign in as you.** Nobody working on the project will ever ask you for it. See [Your Account and Identity](Your-Account-and-Identity).
 

@@ -4,7 +4,7 @@ What Future Soldier's three DLC packs add, how the launcher checks for them, and
 
 ## Do you need them?
 
-No. **The base game is enough to play online**, including the two night maps (Market and Harbor at night). Every base-game map and mode works without any pack.
+No. **The base game is enough to play online**, including the two night maps (Market and Harbor at night) and the bonus Guerrilla maps unlocked by Cross-Com servers (Tramway, Rooftops and Drilling Ship). Every base-game map and mode works without any pack.
 
 But **a match that uses a pack needs every player in it to have that pack installed.**
 

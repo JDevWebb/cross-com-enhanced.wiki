@@ -6,7 +6,7 @@ Whether other players can reach your game, how to test it, and what to do when t
 
 Matches are hosted by the players, as they always were: when you host a lobby, the other players' games connect to yours. The server introduces you to each other and has both games open the way through your routers, which works for most home connections.
 
-On top of that, while the game runs, Cross-Com's client asks your router to **forward the game's port** (UDP 2346) to your PC, so other players can reach you whatever their own router does. And players whose games can't reach each other at all play through the server's [relay](#the-relay).
+On top of that, while the game runs, Cross-Com's client asks your router to **forward the game's port** (UDP 2346) to your PC, so other players can reach you whatever their own router does. If a second copy of the game runs on the same PC (such as local split-screen or Nucleus Coop), it automatically moves to a free fallback port (UDP 2348–2355) and forwards that instead so the two instances don't collide. And players whose games can't reach each other at all play through the server's [relay](#the-relay).
 
 ## The four results
 
